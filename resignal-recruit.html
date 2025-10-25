@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haru Films スタッフ採用</title>
+<meta name="description" content="体験型ショー『Re:Signal』学生スタッフ採用サイト。募集一覧・選考フロー・応募フォーム。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#0a4e9b;
+  --brand-strong:#2e5ea6; /* ← 画像のブルー */
+  --dark:#0b2b57;
+  --ink:#222;
+  --muted:#667085;
+  --border:#e6e9ee;
+  --bg:#ffffff;
+  --new:#e02d2d;
+}
+
+/* 全体設定 */
+*{box-sizing:border-box}
+html,body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:var(--brand-strong);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ヘッダー */
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;color:var(--brand-strong)}
+.brand .logo{width:30px;height:30px;border-radius:50%;background:var(--brand-strong)}
+.brand .logo:before{content:"";display:block;width:14px;height:14px;border:3px solid #fff;border-radius:50%;margin:6px auto}
+nav a{margin-left:1rem;font-weight:600;color:var(--brand-strong)}
+
+/* ヒーロー部分（スタッフ募集） */
+.hero{
+  padding:36px 0 24px;
+  background:var(--brand-strong);
+  background-image:linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.06));
+  color:#fff;
+  border-bottom:1px solid rgba(0,0,0,.08);
+  text-align:center;
+}
+.hero h1{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.15);margin:0;font-size:clamp(1.5rem,3.6vw,2.3rem)}
+.hero p{color:rgba(255,255,255,.9);margin:8px 0 0;font-size:1rem}
+
+/* セクション共通 */
+section{padding:38px 0;border-top:1px solid var(--border)}
+h2{font-size:clamp(1.2rem,3vw,1.6rem);margin:0 0 10px;color:var(--brand-strong);font-weight:800;text-align:left}
+.lead{color:#3b4752;margin:6px 0 18px}
+
+/* Flow */
+.flow{display:grid;grid-template-columns:1fr;gap:18px}
+.step{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:#fff;box-shadow:0 2px 10px rgba(10,78,155,.05)}
+.step h3{margin:0 0 4px;font-size:1rem;color:#1f2d3d}
+.step p{margin:0;color:#5c6773}
+.arrow{width:0;height:0;margin:0 auto;border-left:16px solid transparent;border-right:16px solid transparent;border-top:18px solid var(--brand)}
+.flow-wrap{display:grid;gap:12px}
+@media(min-width:800px){ .flow{grid-template-columns:repeat(4,1fr)} .arrow{display:none} }
+
+/* Jobs */
+.joblist{display:grid;gap:12px}
+.job{border:1px solid var(--border);border-radius:12px;background:#fff;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.job h3{margin:0;font-size:1rem}
+.badges{display:flex;gap:.4rem;flex-wrap:wrap}
+.badge{font-size:.78rem;border:1px solid var(--border);border-radius:999px;padding:.1rem .5rem;color:#425266;background:#f7f9fc}
+.badge.new{background:var(--new);border-color:var(--new);color:#fff;font-weight:700}
+.job .date{color:#7b8794;font-size:.88rem}
+.job .btn{background:var(--brand);color:#fff;padding:.5rem .9rem;border-radius:8px;text-decoration:none;font-weight:700}
+.job .btn:hover{opacity:.95;text-decoration:none}
+
+/* Details accordion */
+details{border:1px solid var(--border);border-radius:12px;background:#fff;padding:14px 16px}
+summary{cursor:pointer;font-weight:700;color:#1f2d3d}
+dl{margin:10px 0 0}
+dt{font-weight:700;margin-top:6px}
+dd{margin:0 0 8px;color:#485564}
+dd ul{margin:.3rem 0 .6rem 1.1rem}
+dd li{margin:.15rem 0}
+
+/* Apply form */
+.form-wrap{width:min(980px,100%);margin:0 auto;padding:12px}
+.form-wrap iframe{width:100%;height:80vh;border:1px solid var(--border);border-radius:12px}
+@media (max-width:600px){ .form-wrap iframe{height:85vh} }
+
+/* Footer */
+footer{padding:28px 0;color:#6b7785;border-top:1px solid var(--border);background:#fafbfd}
+.small{font-size:.88rem}
+
+/* Mobile fixed CTA */
+.cta-bar{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--border);padding:10px 0;display:none}
+.cta-bar .inner{display:flex;gap:10px;justify-content:center}
+.cta-primary{background:var(--brand);color:#fff;border-radius:8px;padding:.7rem 1rem;font-weight:700}
+@media(max-width:760px){ .cta-bar{display:block} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand"><span class="logo" aria-hidden="true"></span><span>Haru Films Recruiting</span></div>
+    <nav>
+      <a href="#jobs">募集一覧</a>
+      <a href="#flow">選考フロー</a>
+      <a href="#apply">応募</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>クルー募集｜THE 100 CHALLENGE（ザ・100人チャレンジ）</h1>
+    <p>開催：関西の廃校／ジャンル：体験型ショー制作／期間：2026年春〜秋</p>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="container">
+    <h2>選考フロー</h2>
+    <p class="lead">エントリー後、1週間以内にご連絡します。面談はオンライン／対面のいずれか。</p>
+    <div class="flow">
+      <div class="flow-wrap">
+        <div class="step"><h3>STEP1 エントリー</h3><p>募集一覧から応募フォームへ</p></div>
+        <div class="arrow"></div>
+      </div>
+      <div class="flow-wrap">
+        <div class="step"><h3>STEP2 書類選考</h3><p>志望動機・経験を確認</p></div>
+        <div class="arrow"></div>
+      </div>
+      <div class="flow-wrap">
+        <div class="step"><h3>STEP3 面談（1回）</h3><p>配属セクションのすり合わせ</p></div>
+        <div class="arrow"></div>
+      </div>
+      <div class="flow-wrap">
+        <div class="step"><h3>STEP4 決定</h3><p>キックオフ参加のご案内</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jobs">
+  <div class="container">
+    <h2>募集一覧</h2>
+    <p class="lead">現在募集中のポジションです。詳細を開いてから「応募する」を選択してください。</p>
+
+    <!-- 1: Entertainment Operations -->
+    <article class="job">
+      <div>
+        <h3>Entertainment Operations（Show Operations）</h3>
+        <div class="badges">
+          <span class="badge">学生/ボランタリー</span>
+          <span class="badge">本番進行</span>
+          <span class="badge new">NEW</span>
+        </div>
+        <div class="date">募集開始：2025.11.01</div>
+      </div>
+      <a class="btn" href="#op-detail">詳細をみる</a>
+    </article>
+    <details id="op-detail">
+      <summary>【仕事内容/条件/歓迎スキル】</summary>
+      <dl>
+        <dt>説明</dt>
+        <dd>ショー全体の進行を担当するチームです。各セクションの動きを把握し、タイムスケジュール通りにイベントが安全かつ円滑に進むよう管理します。キャスト・技術チーム・受付など、全員と関わりながら現場を動かす、司令塔的ポジションです。</dd>
+
+        <dt>仕事内容</dt>
+        <dd>
+          <ul>
+            <li>ショー進行・全体タイム管理</li>
+            <li>リハーサル調整／当日のステージオペレーション</li>
+            <li>無線連絡・台本キュー確認</li>
+            <li>スタッフ間のコミュニケーション・安全確認</li>
+            <li>来場者案内・避難誘導支援</li>
+          </ul>
+        </dd>
+
+        <dt>条件</dt>
+        <dd>
+          <ul>
+            <li>責任感があり、コミュニケーションを大切にできる方</li>
+            <li>イベント当日および事前打ち合わせに参加可能な方</li>
+            <li>学生スタッフやキャストとの連携を楽しめる方</li>
+          </ul>
+        </dd>
+
+        <dt>歓迎</dt>
+        <dd>
+          <ul>
+            <li>文化祭・舞台進行・イベント運営経験</li>
+          </ul>
+        </dd>
+      </dl>
+      <p><a class="btn" href="#apply">応募する</a></p>
+    </details>
+
+    <!-- 2: Game Design / Scenario -->
+    <article class="job">
+      <div>
+        <h3>Game Design / Scenario Section（脚本・導線）</h3>
+        <div class="badges">
+          <span class="badge">学生/ボランタリー</span>
+          <span class="badge">企画</span>
+          <span class="badge new">NEW</span>
+        </div>
+        <div class="date">募集開始：2025.11.01</div>
+      </div>
+      <a class="btn" href="#gd-detail">詳細をみる</a>
+    </article>
+    <details id="gd-detail">
+      <summary>【仕事内容/条件/歓迎スキル】</summary>
+      <dl>
+        <dt>説明</dt>
+        <dd>観客が体験する“物語”をつくるチームです。ストーリー構成や謎解きの仕掛け、導線設計などを通して、ショー全体の世界観を形にします。舞台上の演出だけでなく、廊下の一枚のポスターや音の鳴るタイミングまでもデザイン対象。どんな瞬間に驚き、どう感じるかを考え抜く――それがこのチームの使命です。</dd>
+
+        <dt>仕事内容</dt>
+        <dd>
+          <ul>
+            <li>ショー全体のシナリオ構成・脚本制作</li>
+            <li>ゲームルール設計（目隠し追跡／脱出）</li>
+            <li>謎解き要素・導線マップの設計</li>
+            <li>演出アイテム（掲示・小道具・指示カード等）の企画制作</li>
+            <li>テクニカル／演出チームとの打ち合わせ・意図共有</li>
+            <li>テストプレイを通じた改善・調整</li>
+          </ul>
+        </dd>
+
+        <dt>条件</dt>
+        <dd>
+          <ul>
+            <li>ストーリー・世界観づくり・演出に興味がある方</li>
+            <li>チームで協力しながら企画を進められる方</li>
+            <li>準備日・リハーサルに参加できる方</li>
+          </ul>
+        </dd>
+
+        <dt>歓迎</dt>
+        <dd>
+          <ul>
+            <li>脚本／ストーリー／謎解きの制作経験</li>
+            <li>Illustrator／Figma／Canva等のツール経験</li>
+            <li>映画・舞台・テーマパーク等の体験設計への関心</li>
+          </ul>
+        </dd>
+      </dl>
+      <p><a class="btn" href="#apply">応募する</a></p>
+    </details>
+
+    <!-- 3: Technical Operations -->
+    <article class="job">
+      <div>
+        <h3>Technical Operations（音響／照明／受付Pi）</h3>
+        <div class="badges">
+          <span class="badge">学生/ボランタリー</span>
+          <span class="badge">技術</span>
+          <span class="badge new">NEW</span>
+        </div>
+        <div class="date">募集開始：2025.11.01</div>
+      </div>
+      <a class="btn" href="#to-detail">詳細をみる</a>
+    </article>
+    <details id="to-detail">
+      <summary>【仕事内容/条件/歓迎スキル】</summary>
+      <dl>
+        <dt>説明</dt>
+        <dd>テクニカル・オペレーションは、暗闇の中で“恐怖と緊張”を設計するチームです。光、音、空気の揺らぎまでを精密に操り、観客が物語の中に入り込む瞬間を創り出します。スイッチひとつ、フェーダーひとつの動きがシーンの温度を変える、エンジニアでありストーリーテラーでもあるポジションです。</dd>
+
+        <dt>仕事内容</dt>
+        <dd>
+          <ul>
+            <li>GrandMA3を用いた照明プログラムとシーン同期</li>
+            <li>音響・環境効果（スピーカー配置／BGM／サウンドデザイン）</li>
+            <li>赤サイレン・非常灯などの警告演出制御（Raspberry Pi連動）</li>
+            <li>プロジェクター等の現場セットアップ</li>
+            <li>機材安全点検・ショー前リハーサル運用</li>
+            <li>ステージ監督との連携によるシーンキュー出し</li>
+          </ul>
+        </dd>
+
+        <dt>条件</dt>
+        <dd>
+          <ul>
+            <li>中学生〜高校生で、イベント制作・演出に興味がある方</li>
+            <li>照明・音響・機材など“裏側の世界”にワクワクする方</li>
+            <li>責任を持って機材を扱い、チームで動ける方</li>
+            <li>リハーサル・準備日に積極的に参加できる方</li>
+          </ul>
+        </dd>
+
+        <dt>歓迎</dt>
+        <dd>
+          <ul>
+            <li>PA／照明／電子工作の経験</li>
+          </ul>
+        </dd>
+      </dl>
+      <p><a class="btn" href="#apply">応募する</a></p>
+    </details>
+
+    <!-- 他部署も同様に増やせます -->
+  </div>
+</section>
+
+<!-- Apply (Google Form embed) -->
+<section id="apply">
+  <div class="container">
+    <h2>応募フォーム</h2>
+    <p class="lead">読み込めない場合は <a href="https://docs.google.com/forms/d/e/1FAIpQLSfLwApJrzZ-PNL9pTFou1Oo18cxJAe-mk7kLjIZBZWKFvXjmw/viewform" target="_blank" rel="noopener">こちら</a> から直接開いてください。</p>
+    <div class="form-wrap">
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLSfLwApJrzZ-PNL9pTFou1Oo18cxJAe-mk7kLjIZBZWKFvXjmw/viewform?embedded=true"
+        frameborder="0" marginheight="0" marginwidth="0" loading="lazy"
+        title="Re:Signal 応募フォーム"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <h2>よくあるご質問</h2>
+    <details open><summary>未経験でも応募できますか？</summary><p>歓迎します。チェックリストや先輩のサポートでキャッチアップできます。</p></details>
+    <br>
+    <details><summary>交通費や機材費は？</summary><p>基本は自己負担予定ですが、協賛や予算に応じて一部補助の可能性あり。</p></details>
+    <br>
+    <details><summary>応募後の連絡タイミングは？</summary><p>通常1週間以内にメールでご連絡します。</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="container small">
+    © 2026 Haru Films. Produced by PROJECT SIGNAL. All Rights Reserved.
+  </div>
+</footer>
+
+<!-- Mobile fixed CTA -->
+<div class="cta-bar" aria-hidden="false">
+  <div class="container inner">
+    <a class="cta-primary" href="#apply">応募フォームを開く</a>
+    <a class="cta-primary" href="#jobs">募集一覧</a>
+  </div>
+</div>
+
+</body>
+</html>
